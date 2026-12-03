@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Treino ABC + Bike · Kikos GX6i</title>
+<title>BORA FICAR GIGANTE · LUCAS!</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{--bg:#e9edf2;--card:#fff;--ink:#14243a;--mute:#4d5b6e;--navy:#14243a;--on-navy:#fff;--or:#ee7a2c;--line:#cdd5df;--chip:#dde4ec;
@@ -102,7 +102,12 @@ h2{font:800 24px/1.1 "Barlow Condensed",Impact,sans-serif;text-transform:upperca
 .coach-top h3{margin:0;font:800 21px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--or)}
 .coach-alert{background:rgba(238,122,44,.15);border-left:4px solid var(--or);padding:7px 10px;border-radius:4px;font-size:13px;margin-bottom:8px}
 .coach-tip{font-size:14px;margin:0 0 8px}
+.coach-note-row{display:flex;gap:6px;margin-top:8px}
+.coach-note-row input{flex:1;padding:8px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
 .coach-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.finish-wrap{padding:12px 14px 14px;border-top:1px solid var(--line);background:rgba(34,163,90,.06)}
+.finish-btn{width:100%;padding:12px 14px;border-radius:8px;border:0;background:#22a35a;color:#fff;font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.finish-btn:active{transform:scale(.99)}
 .ai-box{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid #22a35a;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.5}
 .ai-cfg-row{display:flex;gap:6px;margin-top:6px}
 .notif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}
@@ -167,8 +172,8 @@ details.acc .acc-body{padding:0 14px 14px}
 <symbol id="ponte" viewBox="0 0 64 64"><circle class="h" cx="7" cy="36" r="4.5"/><path class="m" d="M4 44H22M8 44V58M4 58H60M28 29H40"/><path class="b" d="M12 40L34 32L46 34L48 56"/><path class="a" d="M34 24V14M31 17L34 14L37 17"/></symbol>
 </defs></svg>
 <header>
-<h1>Hipertrofia <b>4 dias</b> + bike</h1>
-<p class="sub">Kikos GX6i, banco WCT, halteres e pedal de 60 km no domingo</p>
+<h1>BORA FICAR <b>GIGANTE</b></h1>
+<p class="sub" style="font:800 20px/1.1 'Barlow Condensed',sans-serif;color:var(--or);letter-spacing:.5px">LUCAS! 😡</p>
 </header>
 <div class="bar"><strong>33 ANOS · 77 KG</strong><span>Hipertrofia</span><span>50–60 min</span><span>Descanso 60–120 s</span></div>
 <main>
@@ -194,6 +199,10 @@ details.acc .acc-body{padding:0 14px 14px}
 <p id="coach-tip" class="coach-tip"></p>
 <div style="font-size:12px;color:var(--mute);margin-bottom:4px">Prontidão / Energia hoje:</div>
 <div class="chips" id="coach-energy"></div>
+<div class="coach-note-row">
+<input id="coach-signal-inp" type="text" maxlength="200" placeholder="Sinalizar algo ao treinador hoje (dor, tempo curto, cansaço...)">
+<button class="btn g" id="btn-save-signal" type="button" style="padding:7px 11px;font-size:13px">Sinalizar</button>
+</div>
 <div class="coach-actions">
 <button class="btn" id="btn-ai-eval" type="button">Avaliar meu dia agora (IA)</button>
 <button class="btn g" id="btn-copy-gem" type="button" style="font-size:12px;padding:8px 10px">Copiar relatório</button>
@@ -221,6 +230,7 @@ details.acc .acc-body{padding:0 14px 14px}
 <li><svg class="fig"><use href="#abdpolia"/></svg><div>Abdominal crunch<em>Na máquina</em></div><div class="s">3×12–15</div></li>
 </ul>
 <p class="tip"><b>Dica:</b> termine cada exercício com 1–2 repetições sobrando. Treinando sozinho, use a máquina no supino em vez da barra.</p>
+<div class="finish-wrap"><button class="finish-btn" type="button" data-finish-day="seg">✓ Finalizar Treino Superior A</button></div>
 </section>
 
 <section class="card w-item" data-wday="ter" hidden>
@@ -230,10 +240,11 @@ details.acc .acc-body{padding:0 14px 14px}
 <li><svg class="fig"><use href="#extensora"/></svg><div>Extensão de pernas<em>Leg extension</em></div><div class="s">3×12–15</div></li>
 <li><svg class="fig"><use href="#afundo"/></svg><div>Afundo com halteres<em>Use os halteres de ferro</em></div><div class="s">3×10/perna</div></li>
 <li><svg class="fig"><use href="#ponte"/></svg><div>Elevação de quadril<em>Hip thrust com barra, ombros apoiados no banco WCT</em></div><div class="s">3×10–12</div></li>
-<li><svg class="fig"><use href="#kickback"/></svg><div>Glúteo kickback<em>Polia com tornozeleira</em></div><div class="s">3×12/lado</div></li>
+<li><svg class="fig"><use href="#flexora"/></svg><div>Flexão de pernas<em>Na estação GX6i ou halter preso entre os pés no banco WCT</em></div><div class="s">3×12</div></li>
 <li><svg class="fig"><use href="#panturrilha"/></svg><div>Panturrilha em pé<em>Pausa de 1 s no alto</em></div><div class="s">4×12–15</div></li>
 </ul>
 <p class="tip"><b>Dica:</b> é o treino mais pesado de pernas, longe do pedal de domingo.</p>
+<div class="finish-wrap"><button class="finish-btn" type="button" data-finish-day="ter">✓ Finalizar Treino Inferior A</button></div>
 </section>
 
 <section class="card w-item" data-wday="qui" hidden>
@@ -247,6 +258,7 @@ details.acc .acc-body{padding:0 14px 14px}
 <li><svg class="fig"><use href="#triceps"/></svg><div>Tríceps na polia<em>Push down ou coice</em></div><div class="s">3×10–12</div></li>
 </ul>
 <p class="tip"><b>Dica:</b> puxe com os cotovelos e sinta as costas trabalhando, sem balançar o tronco.</p>
+<div class="finish-wrap"><button class="finish-btn" type="button" data-finish-day="qui">✓ Finalizar Treino Superior B</button></div>
 </section>
 
 <section class="card w-item" data-wday="sex" hidden>
@@ -260,7 +272,19 @@ details.acc .acc-body{padding:0 14px 14px}
 <li><svg class="fig"><use href="#prancha"/></svg><div>Prancha<em>Abdômen firme</em></div><div class="s">3×40 s</div></li>
 </ul>
 <p class="tip"><b>Dica:</b> treine com folga: o pedal vem em 2 dias, então nada de falha nas pernas.</p>
+<div class="finish-wrap"><button class="finish-btn" type="button" data-finish-day="sex">✓ Finalizar Treino Inferior B</button></div>
 </section>
+</div>
+
+<div class="gold w-item" data-wday="qua" hidden style="margin-top:10px"><b>Quarta · Piscina (30–40 min):</b> 5 min de nado solto, depois 6–8 tiros de 25–50 m em ritmo moderado alternando crawl e costas, com 30–45 s de pausa. Termine com 5 min soltos e pernada com prancha. Trabalha ombros, costas e core sem impacto e deixa as pernas descansarem. Sem vontade de nadar, faça 25 min de esteira leve.<br><b>Sauna (opcional):</b> 10–15 min depois da piscina na quarta, no máximo 2 vezes por semana. Beba água antes e depois, e evite antes de treinar e no sábado.<div style="margin-top:10px"><button class="finish-btn" type="button" data-finish-day="qua">✓ Finalizar Piscina / Cardio</button></div></div>
+
+<div class="gold w-item" data-wday="sab" hidden style="margin-top:10px"><b>Sábado · Mobilidade e Carb-up:</b> 15 min de alongamento (quadril, posteriores, peitoral e torácica), hidratação reforçada ao longo do dia e jantar rico em carboidrato (arroz, macarrão ou batata) antes do pedal de 60 km.<div style="margin-top:10px"><button class="finish-btn" type="button" data-finish-day="sab">✓ Finalizar Alongamento do Dia</button></div></div>
+
+<div class="bikebox w-item" data-wday="dom" hidden style="margin-top:10px">
+<div><h3>Domingo · Bike 60 km</h3><p>Você já fez 150 km em um dia, então 60 km em ritmo moderado é tranquilo e não atrapalha o ganho de massa. Coma bem durante e depois.</p></div>
+<div><h3>Hidratação e comida</h3><ul><li>500–750 ml de água por hora</li><li>40–60 g de carboidrato por hora (banana, barra, gel)</li><li>Comece comendo antes de sentir fome</li></ul></div>
+<div><h3>Véspera e depois</h3><ul><li>Sábado: sem treino, jantar com carboidrato</li><li>Pós-pedal: proteína + carboidrato em até 1 h</li></ul></div>
+<div style="grid-column:1/-1"><button class="finish-btn" type="button" data-finish-day="dom">✓ Finalizar Pedal 60 km</button></div>
 </div>
 
 <div class="gold w-item" data-wday="qua" hidden style="margin-top:10px"><b>Quarta · Piscina (30–40 min):</b> 5 min de nado solto, depois 6–8 tiros de 25–50 m em ritmo moderado alternando crawl e costas, com 30–45 s de pausa. Termine com 5 min soltos e pernada com prancha. Trabalha ombros, costas e core sem impacto e deixa as pernas descansarem. Sem vontade de nadar, faça 25 min de esteira leve.<br><b>Sauna (opcional):</b> 10–15 min depois da piscina na quarta, no máximo 2 vezes por semana. Beba água antes e depois, e evite antes de treinar e no sábado.</div>
@@ -574,7 +598,7 @@ const SEED_WL={
 'a-puxada':{kg:7,hist:[{d:'2026-11-16',kg:7}]},
 'a-triceps':{kg:4,hist:[{d:'2026-11-16',kg:4}]},
 'b-afundo':{kg:10,hist:[{d:'2026-11-17',kg:10}]},
-'b-kickback':{kg:2,hist:[{d:'2026-11-17',kg:2}]},
+'b-flexora':{kg:2,hist:[{d:'2026-11-17',kg:2}]},
 'c-puxada':{kg:7,hist:[{d:'2026-11-19',kg:7}]},
 'd-stiff':{kg:6,hist:[{d:'2026-11-21',kg:6}]},
 'd-legpress':{kg:7,hist:[{d:'2026-11-21',kg:7}]}
@@ -606,6 +630,7 @@ $('ckf-almoco').value=m.almoco||'';
 $('ckf-ltarde').value=m.ltarde||'';
 $('ckf-janta').value=m.janta||'';
 $('ckn').value=o.note||'';
+if(sel===today&&$('coach-signal-inp'))$('coach-signal-inp').value=o.note||'';
 chips();
 }
 function cal(){
@@ -810,6 +835,9 @@ alertEl.innerHTML='<b>Cobrança do Personal:</b> '+alerts.join(' ');
 }else{
 alertEl.hidden=true;
 }
+if($('coach-signal-inp')&&document.activeElement!==$('coach-signal-inp')){
+$('coach-signal-inp').value=(data[today]&&data[today].note)||'';
+}
 
 if(activeDay&&DAY_INFO[activeDay]){
 $('coach-active-lbl').textContent=DAY_INFO[activeDay].label;
@@ -850,6 +878,41 @@ $('coach-msg').textContent='Não foi possível copiar automaticamente.';
 }
 setTimeout(()=>{$('coach-msg').textContent=''},4000);
 };
+
+$('btn-save-signal').onclick=()=>{
+const txt=$('coach-signal-inp').value.trim();
+const cur=data[today]||{acts:[],sleep:0,meals:{},note:''};
+cur.note=txt;
+data[today]=cur;
+if(sel===today)$('ckn').value=txt;
+cal();persistCk(today,cur);
+$('coach-msg').textContent=txt?'Recado sinalizado ao Personal Monstro e salvo no dia!':'Recado do dia limpo.';
+setTimeout(()=>{$('coach-msg').textContent=''},4000);
+};
+
+const DAY_ACT_MAP={seg:'M',ter:'M',qua:'P',qui:'M',sex:'M',sab:'A',dom:'B'};
+document.querySelectorAll('.finish-btn').forEach(btn=>{
+btn.onclick=()=>{
+const dKey=btn.dataset.finishDay;
+const actCode=DAY_ACT_MAP[dKey]||'M';
+const cur=data[today]||{acts:[],sleep:0,meals:{},note:''};
+const acts=Array.isArray(cur.acts)?cur.acts.slice():[];
+if(!acts.includes(actCode))acts.push(actCode);
+const sig=$('coach-signal-inp')?$('coach-signal-inp').value.trim():'';
+if(sig)cur.note=sig;
+cur.acts=acts;
+data[today]=cur;
+if(sel===today)fill();
+cal();
+lsSaveCk();
+if(db&&uid)setDoc(doc(db,'artifacts',appId,'users',uid,'checkins',today),cur).catch(()=>{});
+renderCoach();
+const dLabel=DAY_INFO[dKey]?.label||dKey;
+$('coach-msg').textContent='🔥 '+dLabel+' finalizado e registrado no seu check-in de hoje!';
+if(getApiKey())evaluateWithAI('Acabei de FINALIZAR o treino: '+dLabel+'. Avalie meu rendimento de hoje e me dê as ordens para o pós-treino!');
+window.scrollTo({top:0,behavior:'smooth'});
+};
+});
 
 // === CONFIGURAÇÃO API KEY GEMINI & AVALIAÇÃO AO VIVO ===
 function getApiKey(){try{return localStorage.getItem('gx6i_gemini_key')||''}catch(e){return''}}
@@ -1191,7 +1254,7 @@ svg.innerHTML=html;
 
 const LIFT_LABELS={
 'a-supino':'Supino reto (Seg)','a-desenv':'Desenvolvimento (Seg)','a-voador':'Peck deck (Seg)','a-puxada':'Puxador frontal (Seg)','a-triceps':'Tríceps polia (Seg)',
-'b-legpress':'Leg press (Ter)','b-extensora':'Extensora (Ter)','b-afundo':'Afundo (Ter)','b-ponte':'Elevação quadril (Ter)','b-kickback':'Kickback (Ter)',
+'b-legpress':'Leg press (Ter)','b-extensora':'Extensora (Ter)','b-afundo':'Afundo (Ter)','b-ponte':'Elevação quadril (Ter)','b-flexora':'Flexão de pernas (Ter)',
 'c-puxada':'Pulley (Qui)','c-remadaUni':'Remada uni (Qui)','c-crossover':'Crossover (Qui)','c-rosca':'Rosca bíceps (Qui)',
 'd-stiff':'Stiff (Sex)','d-legpress':'Leg press alto (Sex)'
 };
@@ -1268,6 +1331,7 @@ $('tstop').onclick=()=>{clearInterval(timerInt);timerSec=90;updTimer()};
 // === INICIALIZAÇÃO DOS DADOS LOCAIS E NUVEM (FIREBASE) ===
 try{const lck=JSON.parse(localStorage.getItem('ck')||'null');data=(lck&&Object.keys(lck).length)?lck:{...SEED_CK}}catch(e){data={...SEED_CK}}
 try{const lwl=JSON.parse(localStorage.getItem('wl')||'null');L=(lwl&&Object.keys(lwl).length)?lwl:{...SEED_WL}}catch(e){L={...SEED_WL}}
+if(L['b-kickback']&&!L['b-flexora']){L['b-flexora']=L['b-kickback'];delete L['b-kickback'];lsSaveWl();}
 cal();fill();Object.keys(els).forEach(draw);renderCoach();renderCharts();
 
 (async()=>{
